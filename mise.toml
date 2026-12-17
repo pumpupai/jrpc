@@ -1,0 +1,37 @@
+[tools]
+java = "temurin-25"
+maven = "3"
+jbang = "latest"
+# the codegen tests run the generated Python under 3.12
+uv = "latest"
+# hk pre-commit hook and its tools
+hk = "2"
+pkl = "latest"
+actionlint = "latest"
+yamllint = "latest"
+taplo = "latest"
+ruff = "latest"
+biome = "2.6.4"
+
+[hooks]
+# install/update the git hook when tools are installed
+postinstall = "hk install --mise"
+
+[env]
+HK_MISE = 1
+
+[tasks.install]
+description = "Install every jrpc-* module to ~/.m2. Run after editing jrpc-codegen: a consumer's APT path resolves against ~/.m2"
+run = "mvn install -DskipTests"
+
+[tasks.test]
+description = "Build and run all tests"
+run = "mvn verify"
+
+[tasks.lint]
+description = "Run every hk check on all files"
+run = "hk check --all"
+
+[tasks.fmt]
+description = "Apply every hk fix (formatters) to all files"
+run = "hk fix --all"

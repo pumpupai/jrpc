@@ -1,0 +1,50 @@
+amends "package://github.com/jdx/hk/releases/download/v2.4.0/hk@2.4.0#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.4.0/hk@2.4.0#/Builtins.pkl"
+
+fail_fast = false
+exclude = List("**/target/**", "**/.idea/**")
+
+local linters = new Mapping<String, Step> {
+  // general
+  ["check-added-large-files"] = Builtins.check_added_large_files
+  ["check-merge-conflict"] = Builtins.check_merge_conflict
+  ["check-toml"] = Builtins.taplo
+  ["byte-order-marker"] = Builtins.byte_order_marker
+  ["newlines"] = Builtins.newlines
+  ["mixed-line-ending"] = Builtins.mixed_line_ending
+  ["check-symlinks"] = Builtins.check_symlinks
+  ["detect-private-key"] = Builtins.detect_private_key
+
+  // file formats
+  ["yamllint"] = Builtins.yamllint
+  ["actionlint"] = Builtins.actionlint
+
+  // the TS and Python runtimes shipped in jrpc-codegen
+  ["ruff"] = Builtins.ruff
+  ["ruff-format"] = Builtins.ruff_format
+  ["biome"] = Builtins.biome
+
+  // jbang-fmt = Eclipse JDT formatter (quarkus style, 2-space, 120 col); leaves comments + imports alone
+  ["jbang-fmt"] = new Step {
+    glob = List("**/*.java")
+    check = "jbang jbang-fmt@jbangdev --style quarkus --indent-with space --indent-size 2 --line-length 120 --check {{ files }}"
+    fix = "jbang jbang-fmt@jbangdev --style quarkus --indent-with space --indent-size 2 --line-length 120 {{ files }}"
+  }
+}
+
+hooks {
+  ["pre-commit"] {
+    fix = true
+    stash = "git"
+    steps = linters
+  }
+  ["check"] {
+    stash = "none"
+    steps = linters
+  }
+  ["fix"] {
+    fix = true
+    stash = "none"
+    steps = linters
+  }
+}

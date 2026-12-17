@@ -1,0 +1,19 @@
+extends: default
+
+rules:
+  line-length: disable
+  document-start: disable
+  comments-indentation: disable
+
+  # GitHub Actions uses `on:` as a top-level key; YAML 1.1 treats on/off/yes/no
+  # as booleans. Only check values, not keys, so GHA workflows lint cleanly.
+  truthy:
+    check-keys: false
+
+  brackets:
+    max-spaces-inside: 1
+    max-spaces-inside-empty: -1
+
+  braces:
+    max-spaces-inside: 1
+    max-spaces-inside-empty: -1

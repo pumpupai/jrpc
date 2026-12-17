@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.pumpup</groupId>
+    <artifactId>jrpc</artifactId>
+    <version>0.1.1</version>
+  </parent>
+
+  <artifactId>jrpc-codegen</artifactId>
+  <packaging>jar</packaging>
+
+  <name>jrpc Codegen</name>
+  <description>Annotation processor that emits TypeScript types + tRPC-style client from `@RpcEndpoint` beans.</description>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.pumpup</groupId>
+      <artifactId>jrpc-api</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+
+    <!-- Test Dependencies -->
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter-api</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.assertj</groupId>
+      <artifactId>assertj-core</artifactId>
+      <version>3.27.3</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.google.testing.compile</groupId>
+      <artifactId>compile-testing</artifactId>
+      <version>0.21.0</version>
+      <scope>test</scope>
+    </dependency>
+    <!-- CodegenIntegrationTest fixtures use @Json.Entity. Goes away once we drop the
+         requireJsonEntity check for the Spring port. Version pinned inline (no longer
+         supplied by a parent BOM). -->
+    <dependency>
+      <groupId>io.helidon.json</groupId>
+      <artifactId>helidon-json-binding</artifactId>
+      <version>4.4.1</version>
+      <scope>test</scope>
+    </dependency>
+    <!-- CodegenIntegrationTest fixture for the org.bson.Document scalar mapping. -->
+    <dependency>
+      <groupId>org.mongodb</groupId>
+      <artifactId>bson</artifactId>
+      <version>5.6.5</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+</project>

@@ -1,0 +1,3 @@
+title: jrpc
+description: tRPC-style RPC for Java backends, with typed TypeScript and Python clients
+theme: jekyll-theme-cayman

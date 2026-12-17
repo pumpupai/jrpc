@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.pumpup</groupId>
+    <artifactId>jrpc</artifactId>
+    <version>0.1.1</version>
+  </parent>
+
+  <artifactId>jrpc-spring</artifactId>
+  <packaging>jar</packaging>
+
+  <name>jrpc Spring</name>
+  <description>Spring MVC binding: @Configuration RouterFunction registration, dispatcher, SSE bridge via SseEmitter, exception mapper.</description>
+
+  <properties>
+    <spring-boot.version>4.0.6</spring-boot.version>
+    <spring-security.version>7.0.6</spring-security.version>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-dependencies</artifactId>
+        <version>${spring-boot.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.pumpup</groupId>
+      <artifactId>jrpc-api</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>com.pumpup</groupId>
+      <artifactId>jrpc-binding-core</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+
+    <!-- Spring — provided scope; consumer brings them at runtime -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-web</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.security</groupId>
+      <artifactId>spring-security-core</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <!-- Spring Boot 4 ships Jackson 3 (tools.jackson.*); the consumer's spring-boot-starter-web brings it. -->
+    <dependency>
+      <groupId>tools.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <!-- API only; consumer brings the impl via spring-boot-starter-validation. -->
+    <dependency>
+      <groupId>jakarta.validation</groupId>
+      <artifactId>jakarta.validation-api</artifactId>
+      <scope>provided</scope>
+    </dependency>
+  </dependencies>
+</project>
